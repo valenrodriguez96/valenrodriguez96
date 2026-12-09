@@ -4,4 +4,4 @@
 </picture>
 
 
-<sub>357 fonts installed. Using 2.</sub>
+
