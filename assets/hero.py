@@ -22,7 +22,7 @@ def build(v, theme):
     fg, muted, pink = theme
     L1, L2 = v.get("l1", "I’m just a girl."), "living in an AI world"
     head = Outliner(v["font"]); mono = Outliner("AzeretMono-Medium.ttf")
-    MS = 38; CW = mono.adv("a", MS); X0 = 84; Y1 = v.get("y1", 118); Y2 = 192; N = len(L2)
+    MS = 54; CW = mono.adv("a", MS); X0 = 84; Y1 = v.get("y1", 124); Y2 = 210; N = len(L2)
     d1, w1 = head.path(L1, X0 + v.get("dx", 0), Y1, v["size"], v.get("track", 0))
     appear = [10 + i*1.3 for i in range(N)]; vanish = [80 + (N-1-i)*0.6 for i in range(N)]; e = .01
     css = [".l1{animation:in 10s ease-out infinite}@keyframes in{0%{opacity:0;transform:translateY(6px)}6%,94%{opacity:1;transform:none}100%{opacity:0}}",
@@ -45,9 +45,9 @@ def build(v, theme):
     sv = "".join(f'<g transform="translate({x:.0f} {y}) scale({s})"><path class="tw" style="animation-delay:{dl}" d="{star}" fill="{pink}"/></g>' for x,y,s,dl in stars)
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 250" width="1200" height="250" role="img" aria-label="I'm just a girl. living in an AI world"><style>{"".join(css)}</style>
 <path class="l1" fill="{fg}" d="{d1}"/>{chars}
-<g class="cur" style="transform:translateX({N*CW:.1f}px)"><rect class="blink" x="{X0+2}" y="{Y2-32}" width="3" height="40" rx="1.5" fill="{pink}"/></g>{sv}</svg>'''
+<g class="cur" style="transform:translateX({N*CW:.1f}px)"><rect class="blink" x="{X0+2}" y="{Y2-MS*0.82:.0f}" width="4" height="{MS*1.05:.0f}" rx="1.5" fill="{pink}"/></g>{sv}</svg>'''
 
-V = {"hero": {"font":"Supreme-Bold.otf","size":70,"track":-2}}
+V = {"hero": {"font":"Supreme-Bold.otf","size":104,"track":-3}}
 out = sys.argv[1]; os.makedirs(out, exist_ok=True)
 LIGHT = ("#1b1b1f","#3d3d45","#e8458b"); DARK = ("#f4f1f2","#c9c4c8","#ff6fae")
 for k, v in V.items():
